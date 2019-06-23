@@ -29,7 +29,7 @@ So, today, if you were to diagram the Map Layer, it would consist of: The Aurbis
 		* The Maps nested within the Tamriel root map have equivalent Parent Zones. This anomaly lets the game substitute Zone hierarchy for the Tamriel Maps hierarchy.
 * As of Elsweyr (100027), there are no game API functions to retrieve this hierarchy visible to the add-on developer.
 	
-Because the Tamriel root map used to be a World Map and because the The Aurbis map is the current World Map, the game treats these two Maps differently than it does the remaining (34) maps in this layer. For example, top left corner of both maps is located at coordinates 0,0 and neither of these two maps has an associated Parent Zone.
+Because the Tamriel root map used to be a World Map and because the The Aurbis map is the current World Map, the game treats these two Maps differently than it does the remaining maps in this layer. For example, top left corner of both maps is located at coordinates nil,nil and neither of these two maps has an associated Parent Zone.
 ### The Zone Layer
 Zone maps are divided into two categories: Parents and their Children. The only difference between a Parent Zone and a Child Zone is that multiple Child Zones can be nested within a Parent Zone just as multiple Maps have been nested within the Tamriel Map, the map that used to be the only World Map.
 
