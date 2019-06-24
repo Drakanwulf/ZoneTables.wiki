@@ -11,31 +11,40 @@ Basically, ZOS has mapped our game world into a layered hierarchy of location po
 
 Each of these three entities (Maps, Zones, and POIs) is identified by its type. A Map is a Map and a Zone or POI is a Zone or POI; however, there is more than one Map-type, more than one Zone-type, and more than one POI-type. In addition, POIs are also identified by a POI "pin-type". POI-type and POI pin-type combinations define what a POI is, what a POI does, and why a POI is there. The game's mapping hierarchy is described in greater detail in the next sections:
 ### The Map Layer
-Is the highest level in the hierarchy. When the game was first released, there was but one root map (i.e. World Map) and its name was "Tamriel". The Tamriel map was, and remains, mapIndex #1 because it was the first World Map.
+Is the highest level in the hierarchy. When the game was first released, there was but one root map and its name was "Tamriel". The Tamriel map was, and remains, mapIndex #1 because it was the first World Map.
 
-Now, however, there are four root (parent?) maps and these four root maps are all located on or within the World Map that looks like a circular ring and whose name is "The Aurbis" (mapIndex #24). One could say that, since the "Tamriel" map is located within the "The Aurbis" map, that the "The Aurbis" map has replaced the "Tamriel" map as the World Map because the "The Aurbis" map is the only map that contains every other Map, Zone, or Point Of Interest (POI) nested within itself.
-
-So, today, if you were to diagram the Map Layer, it would consist of: The Aurbis map (the World Map) which contains: the Artaeum map (a root map), the Clockwork City map (a root map), the Cold Harbour map (a root map), and the Tamriel map (now demoted to a root map). The remaining (child?) maps are contained within the boundaries of one of the four root (parent?) maps.
+Now, however, there are four root maps and these four root maps are all located on or within the current World Map that looks like a circular ring and whose name is "The Aurbis" (mapIndex #24) because the "The Aurbis" map is the only map that contains every other Map, Zone, or Point Of Interest (POI) nested within itself. So, if you were to diagram the Map Layer today, it would consist of:
+* The Aurbis map (the World Map) which contains:
+* The four root (parent?) maps: the Artaeum map, the Clockwork City map, the Cold Harbour map, and the Tamriel map (now demoted to a root map) which contain:
+* The remaining (child?) area maps that are contained within the boundaries of one of the four root (parent?) maps.
+#### Map Characteristics
 * World Map: "The Aurbis", mapIndex #24, the current World Map.
 	* Does not have an equivalent Parent Zone.
 	* Has no location coordinates: X = nil, Y = nil.
 * Root Maps:
-	* Currently, there are four root maps. They are: Artaeum, Clockwork City, Cold Harbour, and Tamriel.
-	* The Artaeum, Clockwork City, and Cold Harbour root maps have equivalent Parent Zones; Tamriel does not.
+	* The Artaeum, Clockwork City, and Cold Harbour root maps.
+		* Have equivalent Parent Zones.
+		* Have location coordinates: X = number, Y = number.
+		* May contain Area Maps nested within them.
 	* Tamriel root map: mapIndex #1, the first World Map.
 		* Does not have an equivalent Parent Zone.
-		* Is located at coordinates: X = 0, Y = 0 (which is wrong because Tamriel is the furthest East of all the root maps).
-		* Contains (Child) Maps nested within it because it was the first World Map.
-		* The Maps nested within the Tamriel root map have equivalent Parent Zones. This anomaly lets the game substitute Zone hierarchy for the Tamriel Maps hierarchy.
-* As of Elsweyr (100027), there are no game API functions to retrieve this hierarchy visible to the add-on developer.
+		* Has no location coordinates: X = nil, Y = nil.
+		* Contains Area Maps nested within it because it was the first World Map.
+* Area Maps:
+	* Are contained within the Tamriel or one of the other root maps.
+	* Have equivalent Parent or Child Zones. This anomaly lets the game substitute Zone hierarchy for the Tamriel Maps hierarchy.
 	
-Because the Tamriel root map used to be a World Map and because the The Aurbis map is the current World Map, the game treats these two Maps differently than it does the remaining maps in this layer. For example, top left corner of both maps is located at coordinates nil,nil and neither of these two maps has an associated Parent Zone.
+Because the Tamriel root map used to be a World Map and because the The Aurbis map is the current World Map, the game treats these two Maps differently than it does the remaining maps in this layer. For example, top left corner location coordinates for both maps do not exist (e.g. X=nil, Y=nil and neither of these two maps has an associated Parent Zone.
+
+* As of Elsweyr (100027), there are no game API functions to retrieve the Map Layer hierarchy visible to the add-on developer.
 ### The Zone Layer
 Zone maps are divided into two categories: Parents and their Children. The only difference between a Parent Zone and a Child Zone is that multiple Child Zones can be nested within a Parent Zone just as multiple Maps have been nested within the Tamriel Map, the map that used to be the only World Map.
 
-I suspect, but have not yet proven, that further investigation is going to show there are but 34 Parent zones which correspond, one Map for one Zone, to their twin siblings in the Map layer while the remaining 700+ Zone maps are found nested within, and distributed among, their respective Parent Zones in this layer.
+I suspect, but have not yet proven, that further investigation is going to show there are but 34 Parent zones which correspond, one Map for one Zone, to their twin siblings in the Map layer while the remaining 700+ Zone maps will be found nested within, and distributed among, their respective Parent Zones in this layer.
 
-The wrinkle in the Zone Layer is that both Parent and Child Zones may, or may not, have no or several Point Of Interest (POI) locations attached to them within their own POI tables. The game provides API functions to retrieve the POI information from the game's tables by using a zoneIndex along with a poiIndex. Unfortunately, the Parent/Child relationship information is retrieved from the game's tables by using zoneIdentifiers (zoneIds) for both categories. Luckily for us, the game provides API functions to convert Zone Indexes to Identifers and Zone Identifers to Indexes.
+The wrinkle in the Zone Layer is that both Parent and Child Zones may, or may not, have no or several Point Of Interest (POI) locations attached to them. The game provides API functions to retrieve the POI information from the game's tables by using a zoneIndex along with a poiIndex.
+
+Unfortunately, the Parent/Child relationship information is retrieved from the game's tables by using zoneIdentifiers (zoneIds) for both categories. Luckily for us, the game provides API functions to convert Zone Indexes to Identifers and Zone Identifers to Indexes.
 
 * World Map: "The Aurbis", mapIndex #24, the current World Map.
 	Does not have an equivalent Parent Zone.
