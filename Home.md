@@ -13,7 +13,7 @@ Each of these three entities (Maps, Zones, and POIs) is identified by its type. 
 ### The Map Layer
 Is the highest level in the hierarchy. When the game was first released, there was but one root map and its name was "Tamriel". The Tamriel map was, and remains, mapIndex #1 because it was the first World Map.
 
-Now, however, there are four root maps and these four root maps are all located on or within the current World Map that looks like a circular ring and whose name is "The Aurbis" (mapIndex #24) because the "The Aurbis" map is the only map that contains every other Map, Zone, or Point Of Interest (POI) nested within itself. If you were to diagram the Map Layer today, it would look like this:
+Now, however, there are four root maps and these four root maps are all located on or within the current World Map that looks like a circular ring and whose name is "The Aurbis" (mapIndex #24). "The Aurbis" is the current World Map because its map contains every other Map, Zone, or Point Of Interest (POI) nested within it. If you were to diagram the Map Layer today, it would look like this:
 * The Aurbis map (the World Map) which contains:
 * The four root (parent?) maps: the Artaeum map, the Clockwork City map, the Cold Harbour map, and the Tamriel map (now demoted to a root map) which contain:
 * The remaining (child?) area maps.
