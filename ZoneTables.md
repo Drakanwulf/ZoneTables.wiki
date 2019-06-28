@@ -1,6 +1,6 @@
-# ZoneTables
-ZoneTables is a standalone support add-on that dynamically creates or updates information, reference, cross-reference, and hierarchy tables for each and every one of the Zones in the game and for every Point Of Interest (POI) location nested within a Zone. Because it is a support add-on, it has been designed for use by developers rather than by users. 
 ## What It Is:
+ZoneTables is a standalone support add-on that dynamically creates or updates information, reference, cross-reference, and hierarchy tables for each and every one of the Zones in the game and for every Point Of Interest (POI) location nested within a Zone. Because it is a support add-on, it has been designed for use by developers rather than by users. 
+
 ZoneTables provides information, reference, and cross-reference tables for both Parent and Child Zones. The only difference between a Parent Zone and a Child Zone is that multiple Child Zones can be nested within a Parent Zone just as multiple Parent Zones can be nested within a Map (e.g. Tamriel).
 
 A Parent Zone remains the highest level Zone within a Map; however, a Child Zone includes what used to be referred to as Subzones. This difference is important because it affects how Zone Indexes and Zone Identifiers interact within game API functions to retrieve zone information from their respective information tables. I believe you will find that the the game provides more data retrieval API functions for Zones than it does for Maps, considerably more.
